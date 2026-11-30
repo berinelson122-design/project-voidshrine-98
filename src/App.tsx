@@ -460,6 +460,7 @@ export const App: React.FC = () => {
           <span className="text-[8px] text-[#E056FD] opacity-50 font-mono tracking-widest uppercase">sys // shrine_98_m2_v3.8</span>
         </div>
       </div>
+      <SpeedInsights />
     </div>
   );
 };
