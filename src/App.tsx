@@ -5,7 +5,7 @@ import { GameCanvas } from './components/GameCanvas';
 import { DialogueOverlay } from './components/DialogueOverlay';
 import { VictoryScreen } from './components/VictoryScreen';
 import { DuelLink } from './components/DuelLink';
-import { Upload, Volume2, VolumeX, Power, Ghost, Save, Play, Gamepad2, Trophy, Music, Network, Tv, Headphones, SlidersHorizontal, Square, Radio, Sparkles } from 'lucide-react';
+import { Upload, Volume2, VolumeX, Power, Ghost, Save, Play, Gamepad2, Trophy, Music, Network, Headphones, SlidersHorizontal, Square, Radio, Sparkles } from 'lucide-react';
 import { useUniversalInput } from './hooks/useUniversalInput';
 import { ModeSelector } from './components/ui/ModeSelector';
 import { ControlSettings } from './components/ui/ControlSettings';
@@ -29,20 +29,6 @@ export const App: React.FC = () => {
   const [showControlsModal, setShowControlsModal] = useState(false);
   const [showScoreboardModal, setShowScoreboardModal] = useState(false);
   const [showDuelLink, setShowDuelLink] = useState(false);
-
-  // --- START NEW CODE: SCANLINES CONFIGURATION PROTOCOL ---
-  const [scanlinesEnabled, setScanlinesEnabled] = useState<boolean>(() => {
-    return localStorage.getItem('SHRINE98_SCANLINES') !== 'false';
-  });
-
-  const toggleScanlines = () => {
-    setScanlinesEnabled(prev => {
-      const next = !prev;
-      localStorage.setItem('SHRINE98_SCANLINES', String(next));
-      return next;
-    });
-  };
-  // --- END NEW CODE: SCANLINES CONFIGURATION PROTOCOL ---
 
   const [customAudio, setCustomAudio] = useState<string | null>(null);
   const [audioFileName, setAudioFileName] = useState<string | null>(null);
@@ -368,30 +354,12 @@ export const App: React.FC = () => {
                   </label>
                 </div>
 
-                {/* --- START NEW CODE: SCANLINES TOGGLE & CONTROL MAPPING ROW --- */}
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={toggleScanlines}
-                    title={scanlinesEnabled ? "DISABLE CRT SCANLINE EFFECT" : "ENABLE CRT SCANLINE EFFECT"}
-                    className={`flex-1 py-1.5 border font-bold text-[8px] sm:text-[9px] uppercase transition-all flex items-center justify-center gap-1.5 ${
-                      scanlinesEnabled
-                        ? 'border-[#00F3FF] bg-[#00F3FF]/15 text-[#00F3FF] shadow-[0_0_10px_rgba(0,243,255,0.25)]'
-                        : 'border-[#333] bg-black text-gray-500 hover:text-gray-300 hover:border-gray-500'
-                    }`}
-                  >
-                    <Tv size={11} className={scanlinesEnabled ? 'text-[#00F3FF]' : 'text-gray-500'} />
-                    <span>SCANLINES: {scanlinesEnabled ? 'ON' : 'OFF'}</span>
-                  </button>
-
-                  <button
-                    onClick={() => setShowControlsModal(!showControlsModal)}
-                    className="flex-1 py-1.5 bg-transparent text-gray-400 hover:text-white font-bold text-[8px] sm:text-[9px] uppercase hover:bg-[#E056FD]/10 border border-[#333] hover:border-[#E056FD] transition-all flex items-center justify-center gap-1.5"
-                  >
-                    <Gamepad2 size={11} /> [ CONTROLS ]
-                  </button>
-                </div>
-                {/* --- END NEW CODE: SCANLINES TOGGLE & CONTROL MAPPING ROW --- */}
+                <button
+                  onClick={() => setShowControlsModal(!showControlsModal)}
+                  className="w-full py-1.5 bg-transparent text-gray-400 hover:text-white font-bold text-[8px] sm:text-[9px] uppercase hover:bg-[#E056FD]/10 border border-[#333] hover:border-[#E056FD] transition-all flex items-center justify-center gap-1.5"
+                >
+                  <Gamepad2 size={11} /> [ CONTROLS ]
+                </button>
 
                 <button
                   onClick={() => setShowDuelLink(true)}
@@ -403,10 +371,6 @@ export const App: React.FC = () => {
             </div>
           </div>
         )}
-
-        {/* --- START NEW CODE: CONDITIONAL SCANLINE & CRT FLICKER OVERLAY --- */}
-        {scanlinesEnabled && <div className="scanlines crt-flicker" />}
-        {/* --- END NEW CODE: CONDITIONAL SCANLINE & CRT FLICKER OVERLAY --- */}
 
         {showControlsModal && (
           <div className="fixed inset-0 z-[250] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
